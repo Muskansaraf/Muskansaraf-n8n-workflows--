@@ -1,29 +1,21 @@
-# 🌀 n8n Workflows Collection  
-[![n8n](https://img.shields.io/badge/Automation-n8n-blue)](https://n8n.io/) 
+# n8n workflows
 
-## 🚀 How to Use These Workflows
-1. Clone or download this repository.  
-2. Open your n8n instance (self-hosted or cloud).  
-3. Go to **Workflows → Import from File**.  
-4. Select the `.json` workflow file you want.  
-5. Set up required credentials (Slack, GitHub, etc.).  
-6. Activate the workflow!  
+Two small scheduled workflows I built while learning [n8n](https://n8n.io/). Each one is a single trigger feeding a single action, which makes them a good starting point to import and extend.
 
-## 📋 Available Workflows
-| Workflow | Description | Link |
-|----------|-------------|------|
-| Slack Daily Reminder | Sends automated reminders in Slack channels | [View](https://github.com/Muskansaraf/Muskansaraf-n8n-workflows--/tree/main/Daily%20Slack%20Reminder) |
-| Daily Email Digest | Sends a daily email at 8:00 AM via SMTP | [View](https://github.com/Muskansaraf/Muskansaraf-n8n-workflows--/tree/main/Send%20a%20Daily%20Email) |
+| File | What it does | Needs |
+|---|---|---|
+| `slack-standup-reminder.json` | Posts a standup prompt (yesterday, today, blockers) to a Slack channel at 9:00 AM New York time every day | Slack credentials and your channel ID |
+| `daily-email.json` | Sends an email at 8:00 AM New York time every day | SMTP credentials, and from/to addresses |
 
+## Using one
 
-## 🔎 Tags  
+1. In n8n, go to **Workflows → Import from File** and pick the JSON file.
+2. Open the action node and attach your own credentials. None are included in these files.
+3. For Slack, replace the placeholder channel ID `C0123456789`. For email, replace the `example.com` addresses.
+4. Save, then activate.
 
-![n8n](https://img.shields.io/badge/-n8n-blue)  
-![automation](https://img.shields.io/badge/-automation-green)  
-![nocode](https://img.shields.io/badge/-nocode-orange)  
-![marketingops](https://img.shields.io/badge/-marketingops-purple)  
-![ecommerce](https://img.shields.io/badge/-ecommerce-red)  
-![workflows](https://img.shields.io/badge/-workflows-yellow)  
-![open-source](https://img.shields.io/badge/-open--source-lightgrey)  
+The schedule's time zone is set in the workflow settings, so change it there if you're not on Eastern time.
 
-### Feel free to use and adapt these workflows for your own projects.  
+## Ideas for next
+
+The email workflow sends fixed text. It gets useful once something sits between the trigger and the send: an RSS or calendar read, or a small summary step that gathers the day's items into the message.

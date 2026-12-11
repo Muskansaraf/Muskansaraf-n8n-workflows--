@@ -50,7 +50,7 @@
         ]
       ]
     }
-  ],
+  },
   "active": false,
   "settings": {
     "timezone": "America/New_York"
